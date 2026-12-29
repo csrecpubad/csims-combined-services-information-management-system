@@ -1,0 +1,523 @@
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* MINISTRY HEADER */
+
+.main-header {
+  background: linear-gradient(120deg, #092f55, #124c79);
+  color: #ffffff;
+  padding: 25px 5%;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.header-container {
+  max-width: 1250px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.ministry-brand {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.ministry-logo {
+  width: 67px;
+  height: 67px;
+  min-width: 67px;
+  border: 2px solid #d9bd77;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f4d58a;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ministry-details h1 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.ministry-details p {
+  font-size: 13px;
+  color: #e2eaf2;
+  margin-bottom: 5px;
+}
+
+.ministry-details span {
+  font-size: 10px;
+  color: #c4d3e2;
+  letter-spacing: 0.4px;
+}
+
+.header-divider {
+  width: 1px;
+  height: 65px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.division-title {
+  text-align: right;
+  max-width: 5200px;
+}
+
+.division-label {
+  display: inline-block;
+  color: #f0d18a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.division-title h2 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.division-title p {
+  color: #d6e2ed;
+  font-size: 12px;
+}
+
+/* LOGIN SECTION */
+
+.login-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 65px 20px;
+  background:
+    radial-gradient(circle at 15% 20%, #e4edf7 0, transparent 30%),
+    radial-gradient(circle at 85% 80%, #e4edf7 0, transparent 30%),
+    #f3f6fa;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 465px;
+  background: #ffffff;
+  padding: 42px 40px;
+  border-radius: 13px;
+  border: 1px solid #e5ebf1;
+  box-shadow: 0 12px 40px rgba(20, 50, 80, 0.09);
+  text-align: center;
+}
+
+.login-icon {
+  width: 72px;
+  height: 72px;
+  background: #eaf2fa;
+  color: #14558a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.login-subtitle {
+  color: #b18b43;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.login-card h2 {
+  color: #103b62;
+  font-size: 27px;
+  margin: 9px 0 12px;
+}
+
+.login-description {
+  color: #758395;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.login-card form {
+  text-align: left;
+}
+
+.login-card label {
+  display: block;
+  color: #34495e;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dce4ec;
+  border-radius: 7px;
+  padding: 0 14px;
+  height: 51px;
+  transition: 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: #14558a;
+  box-shadow: 0 0 0 3px rgba(20, 85, 138, 0.09);
+}
+
+.input-icon {
+  color: #8091a3;
+  display: flex;
+  align-items: center;
+  margin-right: 11px;
+}
+
+.input-wrapper input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  color: #26394d;
+  font-size: 13px;
+  background: transparent;
+}
+
+.input-wrapper input::placeholder {
+  color: #aab4bf;
+}
+
+.login-button {
+  width: 100%;
+  height: 50px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 7px;
+  background: #124f80;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: 0.2s;
+}
+
+.login-button:hover {
+  background: #092f55;
+  transform: translateY(-1px);
+}
+
+.login-button span {
+  font-size: 19px;
+}
+
+.form-message {
+  padding: 11px;
+  margin-top: 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.error-message {
+  background: #fff0f0;
+  color: #bd3434;
+}
+
+.success-message {
+  background: #edf7f0;
+  color: #247443;
+}
+
+.login-help {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  background: #f5f8fb;
+  padding: 14px;
+  border-radius: 7px;
+  margin-top: 25px;
+}
+
+.help-icon {
+  color: #14558a;
+  font-size: 17px;
+}
+
+.login-help p {
+  color: #728094;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.security-note {
+  margin-top: 24px;
+  color: #8491a0;
+  font-size: 11px;
+}
+
+/* FOOTER */
+
+.main-footer {
+  background: #082b4b;
+  color: #ffffff;
+  padding: 22px 5%;
+}
+
+.footer-container {
+  max-width: 1250px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-container h3 {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.footer-container p {
+  color: #c3d0dd;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .header-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .division-title {
+    text-align: left;
+  }
+
+  .ministry-details h1 {
+    font-size: 16px;
+  }
+
+  .ministry-details p {
+    font-size: 11px;
+  }
+
+  .login-section {
+    padding: 40px 16px;
+  }
+
+  .login-card {
+    padding: 32px 23px;
+  }
+
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-right {
+    text-align: left;
+  }
+}
+
+@media (max-width: 400px) {
+  .ministry-brand {
+    align-items: flex-start;
+  }
+
+  .ministry-logo {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    font-size: 15px;
+  }
+
+  .ministry-details h1 {
+    font-size: 14px;
+  }
+
+  .login-card h2 {
+    font-size: 24px;
+  }
+}
+
+/* Employee Form Page */
+
+.form-page {
+  min-height: 75vh;
+  background: var(--background);
+  padding: 45px 20px;
+}
+
+.form-container {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.form-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-label {
+  display: inline-block;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.form-heading h1 {
+  color: var(--primary-dark);
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.form-heading p {
+  color: var(--text-light);
+  font-size: 15px;
+}
+
+.form-section {
+  background: var(--card);
+  padding: 30px;
+  margin-bottom: 25px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-section h2 {
+  color: var(--primary);
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.section-description {
+  color: var(--text-light);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group label span {
+  color: var(--danger);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(30, 136, 229, 0.12);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.primary-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-section {
+    padding: 20px;
+  }
+
+  .form-heading h1 {
+    font-size: 24px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .form-actions .primary-button {
+    width: 100%;
+  }
+}
