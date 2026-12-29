@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useCallback, useState } from "react";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -8,22 +9,27 @@ import EmployeeForm from "./pages/EmployeeForm";
 import "./App.css";
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState("login");
+  const [office, setOffice] = useState(null);
 
-  const handleContinue = () => {
-    setCurrentPage("form");
+  const handleContinue = (verifiedSession) => {
+    setOffice(verifiedSession);
   };
+
+  const handleSessionExpired = useCallback(() => {
+    setOffice(null);
+  }, []);
 
   return (
     <>
       <Header />
 
-      {currentPage === "login" && (
+      {!office ? (
         <Login onContinue={handleContinue} />
-      )}
-
-      {currentPage === "form" && (
-        <EmployeeForm />
+      ) : (
+        <EmployeeForm
+          office={office}
+          onSessionExpired={handleSessionExpired}
+        />
       )}
 
       <Footer />

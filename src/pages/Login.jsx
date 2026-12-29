@@ -1,28 +1,48 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
+import { verifyOffice } from "../services/api";
 
-function Login({ onContinue }) {
+export default function Login({ onContinue }) {
   const [officeCode, setOfficeCode] = useState("");
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
     setError("");
 
-    if (!officeCode.trim()) {
-      setError("Please enter your institute code.");
+    if (!/^\d{7}$/.test(officeCode.trim())) {
+      setError("Please enter a valid 7-digit office code.");
       return;
     }
 
-    if (!/^\d{7}$/.test(officeCode)) {
-      setError("Please enter a valid 7-digit institute code.");
-      return;
-    }
+    setIsLoading(true);
 
-    // Temporary navigation.
-    // Server-side office code verification will be added later.
-    onContinue();
+    try {
+      const result = await verifyOffice(officeCode.trim());
+
+      if (
+        !result.sessionToken ||
+        !result.expiresAt
+      ) {
+        throw new Error(
+          "The server did not return valid session information."
+        );
+      }
+
+      // Pass the complete verified session to App.jsx.
+      onContinue({
+        officeCode: result.officeCode,
+        officeName: result.officeName,
+        sessionToken: result.sessionToken,
+        expiresAt: Number(result.expiresAt),
+      });
+
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -43,9 +63,7 @@ function Login({ onContinue }) {
           </svg>
         </div>
 
-        <span className="login-subtitle">
-          CSIMS
-        </span>
+        <span className="login-subtitle">CSIMS</span>
 
         <h2>Institute Login</h2>
 
@@ -57,10 +75,7 @@ function Login({ onContinue }) {
         </p>
 
         <form onSubmit={handleSubmit}>
-
-          <label htmlFor="officeCode">
-            Institute Code
-          </label>
+          <label htmlFor="officeCode">Institute Code</label>
 
           <div className="input-wrapper">
             <span className="input-icon">
@@ -85,7 +100,9 @@ function Login({ onContinue }) {
               placeholder="Enter your 7-digit institute code"
               value={officeCode}
               onChange={(e) => {
-                setOfficeCode(e.target.value.replace(/\D/g, ""));
+                setOfficeCode(
+                  e.target.value.replace(/\D/g, "")
+                );
                 setError("");
               }}
               autoComplete="off"
@@ -102,11 +119,11 @@ function Login({ onContinue }) {
           <button
             type="submit"
             className="login-button"
+            disabled={isLoading}
           >
-            Continue
-            <span>→</span>
+            {isLoading ? "Verifying..." : "Continue"}
+            {!isLoading && <span>→</span>}
           </button>
-
         </form>
 
         <div className="login-help">
@@ -127,5 +144,3 @@ function Login({ onContinue }) {
     </main>
   );
 }
-
-export default Login;
