@@ -498,7 +498,7 @@ export default function EmployeeForm({ office, onSessionExpired }) {
           <div className="form-actions">
             <button
               type="submit"
-              className="primary-button"
+              className="login-button"
               disabled={
                 isSubmitting ||
                 loadingOptions ||
